@@ -58,26 +58,7 @@ fun getLatestAlarm(db: SQLiteDatabase, wantNextAlarm: Boolean, profile: String,c
                     }
                 } else {
                     dayfromToday = getDaysUntilNextAlarm(alarm.days, currentDay)
-                    if (dayfromToday == 0) {
-
-                        if (alarm.days == "0000000") {
-
-                            var timeDif =
-                                getTimeDifferenceFromMidnight(alarm.alarmTime) + getMillisecondsUntilMidnight()
-                            if (timeDif < intervaltoAlarm && timeDif > -1L) {
-                                intervaltoAlarm = timeDif
-                                setAlarm = alarm
-                            }
-                        } else {
-
-                            var timeDif =
-                                getTimeDifferenceFromMidnight(alarm.alarmTime) + getMillisecondsUntilMidnight() + 86400000 * 6
-                            if (timeDif < intervaltoAlarm && timeDif > -1L) {
-                                intervaltoAlarm = timeDif
-                                setAlarm = alarm
-                            }
-                        }
-                    } else if (dayfromToday == 1) {
+                    if (dayfromToday == 1) {
                         var timeDif =
                             getTimeDifferenceFromMidnight(alarm.alarmTime) + getMillisecondsUntilMidnight()
                         Log.d("d", "timeDiff ${timeDif}")
@@ -196,16 +177,17 @@ fun getDaysUntilNextAlarm(alarmDays: String, currentDay: Int): Int {
     // Convert the string into a list of integers (0 or 1) representing the alarm status for each day
     val alarms = alarmDays.map { it.toString().toInt() }
 
-    // Loop through the days starting from the current day to find the next "on" (1)
-    for (i in 0 until 7) {
+    // Loop through the days starting from tomorrow to find the next "on" (1).
+    // Today is skipped: we only get here when today's alarm time has passed or today is off.
+    for (i in 1..7) {
         val dayToCheck = (currentDay + i) % 7  // Wrap around the week using modulo
         if (alarms[dayToCheck] == 1) {
             return i  // Return the number of days until the next alarm is on
         }
     }
 
-    // If no alarms are on in the week, return -1
-    return 0
+    // If no days are on (one-time alarm), it rings tomorrow
+    return 1
 }
 
 fun getTimeDifferenceFromMidnight(timeString: String): Long {
