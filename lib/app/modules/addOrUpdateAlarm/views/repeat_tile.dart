@@ -70,7 +70,7 @@ class RepeatTile extends StatelessWidget {
                             ),
                             onPressed: () {
                               Utils.hapticFeedback();
-                              if (controller.repeatDays != [false, false, false, false, false, false, false]) {
+                              if (controller.repeatDays.any((day) => day)) {
                                 controller.selectedDate.value = DateTime.now();
                                 controller.isFutureDate.value = false;
                               }
