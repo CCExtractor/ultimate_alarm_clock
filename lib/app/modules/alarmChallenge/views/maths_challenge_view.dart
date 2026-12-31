@@ -205,9 +205,11 @@ class MathsChallengeView extends GetView<AlarmChallengeController> {
           Utils.hapticFeedback();
           if (controller.mathsAnswer.toString() ==
               controller.displayValue.value) {
-            controller.numMathsQuestions.value -= 1;
-            controller.isMathsOngoing.value = Status.initialized;
             controller.correctAnswer.value = true;
+            if (controller.numMathsQuestions.value > 1) {
+              controller.isMathsOngoing.value = Status.initialized;
+            }
+            controller.numMathsQuestions.value -= 1;
           } else {
             controller.displayValue.value = '';
             controller.correctAnswer.value = false;

@@ -110,7 +110,6 @@ class AlarmChallengeController extends GetxController {
       shakedCount.listen((value) {
         if (value == 0) {
           isShakeOngoing.value = Status.completed;
-          alarmRecord.isShakeEnabled = false;
           Get.back();
           _shakeDetector!.stopListening();
           isChallengesComplete();
@@ -131,7 +130,6 @@ class AlarmChallengeController extends GetxController {
         if (value == alarmRecord.qrValue) {
           isQrOngoing.value = Status.completed;
           qrController!.dispose();
-          alarmRecord.isQrEnabled = false;
           Get.back();
           isChallengesComplete();
         }
@@ -144,7 +142,6 @@ class AlarmChallengeController extends GetxController {
       numMathsQuestions.listen((value) {
         if (value <= 0) {
           isMathsOngoing.value = Status.completed;
-          alarmRecord.isMathsEnabled = false;
           Get.back();
           isChallengesComplete();
         } else {
@@ -155,7 +152,9 @@ class AlarmChallengeController extends GetxController {
       isMathsOngoing.listen((value) {
         if (value == Status.initialized) {
           Future.delayed(const Duration(seconds: 1), () {
-            isMathsOngoing.value = Status.ongoing;
+            if (isMathsOngoing.value == Status.initialized) {
+              isMathsOngoing.value = Status.ongoing;
+            }
           });
         }
       });
@@ -181,7 +180,6 @@ class AlarmChallengeController extends GetxController {
         stepsCount.listen((value) {
           if (numberOfSteps - value <= 0) {
             isPedometerOngoing.value = Status.completed;
-            alarmRecord.isPedometerEnabled = false;
             Get.back();
             isChallengesComplete();
           } else if (value == -1) {
@@ -191,7 +189,6 @@ class AlarmChallengeController extends GetxController {
                   ' Please try again later.',
             );
             isPedometerOngoing.value = Status.completed;
-            alarmRecord.isPedometerEnabled = false;
             Get.back();
             isChallengesComplete();
           }
@@ -259,8 +256,18 @@ class AlarmChallengeController extends GetxController {
   //   _startTimer(); // Start a new timer
   // }
 
+  bool _areChallengesComplete() {
+    return (!alarmRecord.isShakeEnabled ||
+            isShakeOngoing.value == Status.completed) &&
+        (!alarmRecord.isQrEnabled || isQrOngoing.value == Status.completed) &&
+        (!alarmRecord.isMathsEnabled ||
+            isMathsOngoing.value == Status.completed) &&
+        (!alarmRecord.isPedometerEnabled ||
+            isPedometerOngoing.value == Status.completed);
+  }
+
   isChallengesComplete() {
-    if (!Utils.isChallengeEnabled(alarmRecord)) {
+    if (_areChallengesComplete()) {
       isNumMathQuestionsSet = false;
       isTimerEnabled = false;
       Get.offAllNamed('/bottom-navigation-bar');
@@ -275,7 +282,7 @@ class AlarmChallengeController extends GetxController {
 
     String ringtoneName = alarmRecord.ringtoneName;
 
-    if (!Utils.isChallengeEnabled(alarmRecord)) {
+    if (_areChallengesComplete()) {
       AudioUtils.stopAlarm(ringtoneName: ringtoneName);
     } else {
       AudioUtils.playAlarm(alarmRecord: alarmRecord);
