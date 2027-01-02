@@ -827,21 +827,21 @@ class Utils {
   static String _twoDigits(int n) => n.toString().padLeft(2, '0');
 
   static String getInitials(String username) {
-    // Split the username into parts
-    List<String> parts = username.split(' ');
+    // Include NEXT LINE (U+0085), which Dart's \s does not match.
+    final parts = username
+        .split(RegExp(r'[\s\u0085]+'))
+        .where((part) => part.isNotEmpty)
+        .toList(growable: false);
 
-    // Get the first two letters of the first name
-    String firstNameInitials = parts[0].substring(0, 1);
-
-    // Check if there is a last name
-    if (parts.length > 1) {
-      // Get the first two letters of the last name
-      String lastNameInitials = parts[1].substring(0, 1);
-      return firstNameInitials + lastNameInitials;
-    } else {
-      // Return only the first two letters of the first name
-      return parts[0].substring(0, 2);
+    if (parts.isEmpty) {
+      return '';
     }
+
+    if (parts.length == 1) {
+      return parts.first.characters.take(2).toString();
+    }
+
+    return parts[0].characters.first + parts[1].characters.first;
   }
   static double getFontSize(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
