@@ -91,7 +91,7 @@ class NotificationsView extends GetView<NotificationsController> {
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,
                                               children: [
-                                                Text("Select profile to add to"),
+                                                Text('Select profile to add to'),
                                                 const SizedBox(height: 8),
                                                 Text(
                                                   NotificationsController
@@ -196,8 +196,8 @@ class NotificationsView extends GetView<NotificationsController> {
 
 
                                             Navigator.of(context).pop();
-                                            Get.snackbar("Notification",
-                                                "Shared Item Added");
+                                            Get.snackbar('Notification',
+                                                'Shared Item Added');
                                           },
                                           child: const Text('Add'),
                                         ),
@@ -214,13 +214,13 @@ class NotificationsView extends GetView<NotificationsController> {
                     },
                   )
                 : const Text(
-                    "No Notifications to see",
+                    'No Notifications to see',
                     style: TextStyle(color: kprimaryDisabledTextColor),
                   );
             ;
           }
           return const Text(
-            "No Notifications to see",
+            'No Notifications to see',
             style: TextStyle(color: kprimaryDisabledTextColor),
           );
         },
