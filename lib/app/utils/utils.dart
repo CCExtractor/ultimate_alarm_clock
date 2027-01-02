@@ -834,14 +834,14 @@ class Utils {
         .toList(growable: false);
 
     if (parts.isEmpty) {
-          return '';  
+         return '';  
     }
      
     if (parts.length == 1) {
       return parts.first.characters.take(2).toString();
     }
       
-       return parts[0].characters.first + parts[1].characters.first;
+   return parts[0].characters.first + parts[1].characters.first;
     }
   static double getFontSize(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
