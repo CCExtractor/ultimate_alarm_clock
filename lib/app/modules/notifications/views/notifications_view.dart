@@ -196,8 +196,8 @@ class NotificationsView extends GetView<NotificationsController> {
 
 
                                             Navigator.of(context).pop();
-                                            Get.snackbar("Notification",
-                                                "Shared Item Added");
+                                            Get.snackbar('Notification',
+                                                'Shared Item Added');
                                           },
                                           child: const Text('Add'),
                                         ),
