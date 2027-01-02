@@ -834,7 +834,7 @@ class Utils {
         .toList(growable: false);
 
     if (parts.isEmpty) {
-      return ''         return '';  
+      return '';
     }
 
     if (parts.length == 1) {
