@@ -840,7 +840,7 @@ class Utils {
     if (parts.length == 1) {
       return parts.first.characters.take(2).toString();
     }
-      
+
     return parts[0].characters.first + parts[1].characters.first;
     }
   static double getFontSize(BuildContext context) {
