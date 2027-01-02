@@ -87,7 +87,7 @@ class CustomizeUndoDuration extends StatelessWidget{
           child: Center(
             child: Padding(
               padding: EdgeInsets.only(left: 10, right: 10),
-              child: ListTile(
+              child: ListTile(contentPadding: const EdgeInsets.only(left: 20, right: 10),
                 tileColor: themeController.secondaryBackgroundColor.value,
                 title: Text(
                   'Undo Duration'.tr,
